@@ -1,0 +1,73 @@
+Lecture 1 : 
+c c++ fast simple low level...they were famous around eighties and ninties
+C and C++ source code is largely portable, but the compiled executable is platform-dependent.
+c c++ code had to be complied as per the platform where we have to run the code....for p1 it shall be complied in a different way by a compatible compiler of this platform.
+Platform = combo of processor and operating system
+for example : p1-> windows + intel x 86....p2-> arm processor +  mac Os
+This Problem is solved by the Java.
+Running a program may require file management operations...Memory management Operation or Process management Operations et cetera this all is accessible to our program through libraries of Os in compiled form at the run time...its code is not visible to us but in machine code we got generated we have also got code of these libraries integerated too
+And Since these libraries of OS are OS dependent hence their binaries shall vary for different different platforms this is why machine code for a c / c++ file will be different on unix based platform than windows (this happens in case of static linking )...in dynamic linking , executable does not contain machine code of os libraries , just pointers to those libraries compiled code whose access is provided by os at run time.
+
+Processor is nothing but a cpu...It has got billions of transistors inside it...it understands only on or off basically 1 or 0 current or no current.
+Their very hardware structue and architecture is different from each other like for arm it is diff , for intel x86 it is diff.
+ISA tells how a program must access functioning of basic commands like load add store jump etc from a processor.
+Different Processor has different ISA and thus differnt code for basic tasks like add load store etc which pretty much explains why machine code of a c or c++ code is also processor depenendent.
+ISA is like grammer of a processor
+c++ / c was low level + less secure(memory unsafe languages) + platform dependent executable  and java kinda solved all three
+
+java brought the concept of BYTECODE ...javac converts source code to byte code...it is mainly done by jvm (java virtual machine)...bytecode that is .class file is platform independent..this .class file can be run on any platform if jvm is installed on respective computer...jvm convert bytecode into platform dependent machine code
+however jvm itself is platform dependent as it has to understand the platfrom to get correct  produce correspoding machine code of our program
+why is bytecode platform dependent ? cox it is written for a virtual machine not a real processor.
+
+java is portable (platform independent).
+WORA : write once run anywhere
+Why portability of executable matters? why recompilation even a problem?
+c c++ were simple as some things in it were quite complicated like pointers and its arithematic , manual memory management, multiple inheritance(though it has feature of implenting multiple interfaces) allowance etc...java removed them all and made it simple for users , coders..
+
+java has applets for basic frontend and has servlets in backend
+running our code in secured environment is one of the feature of jvm ..this model of java aka sandbox model
+Java Program
+      ↓
+JVM
+      ↓
+Restricted Access
+...this model provided security to our system.
+applets got disabled after jdk 10 or 11 
+
+Can c/c++ be platform independent?
+generate intermediate code  using like javac of java may be named cevac then use jvm like for machine code generation on different different platforms may be named cvm.......cvm shall be platform dependent.
+
+
+AI SUMMARY OF Lecture:
+C and C++ became very popular in the 1980s and 1990s. Although their source code is generally portable, the compiled executable is platform-dependent. 
+A platform consists of a processor architecture and an operating system. Therefore, the same C/C++ source code must be recompiled separately for 
+different platforms such as Windows+x86, Linux+x86, or macOS+ARM.
+Programs often require operating-system services such as file management, memory management, process management, and networking. These services are provided 
+through OS libraries and system calls. Since operating systems provide different libraries and interfaces, the generated executable differs across platforms.
+Java addressed this issue by compiling source code into platform-independent bytecode. The bytecode runs on a JVM, and only the JVM needs to be platform-specific.
+ This enables Java's "Write Once, Run Anywhere" approach.
+A processor (CPU) consists of billions of transistors and ultimately operates on binary values (0s and 1s). Different processors such as ARM and x86 
+have different hardware architectures and different Instruction Set Architectures (ISAs). An ISA defines the set of instructions, registers, memory-access rules, 
+and machine-code format that a processor understands. Since different processors have different ISAs, the machine code generated from the same C/C++ program differs 
+across processors. This is one reason C/C++ executables are platform-dependent.
+C and C++ provide high performance and low-level control but are memory-unsafe languages and offer fewer built-in safety guarantees. Java addressed many of these
+ issues by introducing automatic garbage collection, runtime safety checks, and platform-independent bytecode executed by the JVM, enabling the "Write Once, Run Anywhere" model.
+Java source code is compiled by the Java compiler (javac) into platform-independent bytecode (.class files). The JVM, which is platform-dependent, loads this
+ bytecode and converts it into machine code suitable for the underlying processor and operating system. This allows the same bytecode to run on different platforms, giving Java its "Write Once, Run Anywhere" capability.
+Java introduced platform independence through the use of bytecode and the JVM. Java source code is compiled into platform-independent bytecode, which can run on any
+ platform having a compatible JVM. This supports the WORA (Write Once, Run Anywhere) philosophy. Java also simplified programming by removing pointer arithmetic, eliminating manual memory management through garbage collection, and restricting multiple inheritance of classes. The JVM provides a secure execution environment known as the sandbox model. Historically, Java provided Applets for client-side applications and Servlets for server-side web applications. Although C/C++ executables are platform dependent, a JVM-like approach using an intermediate representation and a virtual machine could also make C/C++ programs more portable.
+
+Lecture 2:
+superset: JDK  set : JRE
+Superset: JRE  set : JVM.....JDK_>JRE_>JVM
+JVM is a virtual machine...an environment..where our bytecode runs...how does jvm converts bytecode into machine code.
+This task can be done by either compiler or interpreter
+both takes source code and gives us machine code.
+For java which one do we use? :-> It reads whole code then generate a machine code then it runs on that system which uses cpu and gives us some output this is compiler work
+What does interpreter does? : It generates source code into machine code line by line ..generates one lines of machine code....gives it to cpu to run....then repeat it again and again untill terminiation of code.
+Compiled languages: C C++ 
+InterPreted languages: Python 
+Java is neither Compiled nor InterPreted.It firstly converts source code into bytecode using compiler then byteocode into machine code using interpreter
+why did we used interpreter in second half? : we want machine code to run asap interpreter converts bytecode line by line thus faster than compiler for instant results.And back then even hardware capabilities were limited due to slow processors and limited ram  and storage.
+Thus initially in jvm we used interpreter in seocnd half though later we integerated JIT compiler (just in time compiler) ....we did not replaced interpreter ...but used a hybrid version of interpreter and compiler.
+JVM : frequently used code is converted into machine code all at once by JIT...and the rest of code is converted line by line and run it simulaneously on our system
